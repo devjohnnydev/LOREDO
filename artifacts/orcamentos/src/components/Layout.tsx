@@ -16,14 +16,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex flex-col w-60 bg-sidebar border-r border-sidebar-border shrink-0">
-        <div className="flex items-center gap-3 px-6 py-5 border-b border-sidebar-border">
-          <div className="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
-            <FileText className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-sidebar-foreground leading-tight">Sistema de</p>
-            <p className="text-xs text-sidebar-foreground/60 leading-tight">Orçamentos</p>
+      <aside className="hidden md:flex flex-col w-64 bg-sidebar border-r border-sidebar-border shrink-0">
+        <div className="flex flex-col items-center gap-2 px-4 py-5 border-b border-sidebar-border">
+          <img
+            src="/logo-loredo.png"
+            alt="Loredo Manutenções"
+            className="w-28 h-28 object-contain drop-shadow-md"
+          />
+          <div className="text-center">
+            <p className="text-xs font-medium text-sidebar-foreground/50 uppercase tracking-wider">Sistema de Orçamentos</p>
           </div>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1">
@@ -54,12 +55,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-sidebar border-b border-sidebar-border">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-2 bg-sidebar border-b border-sidebar-border">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-sidebar-primary rounded-md flex items-center justify-center">
-            <FileText className="w-4 h-4 text-white" />
-          </div>
-          <span className="text-sm font-semibold text-sidebar-foreground">Orçamentos</span>
+          <img
+            src="/logo-loredo.png"
+            alt="Loredo Manutenções"
+            className="w-9 h-9 object-contain"
+          />
+          <span className="text-sm font-semibold text-sidebar-foreground">Loredo Manutenções</span>
         </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -73,7 +76,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile menu overlay */}
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-20 bg-black/50" onClick={() => setMobileOpen(false)}>
-          <aside className="w-60 h-full bg-sidebar border-r border-sidebar-border pt-16">
+          <aside className="w-64 h-full bg-sidebar border-r border-sidebar-border pt-14">
+            <div className="flex flex-col items-center gap-2 px-4 py-5 border-b border-sidebar-border">
+              <img
+                src="/logo-loredo.png"
+                alt="Loredo Manutenções"
+                className="w-20 h-20 object-contain"
+              />
+              <p className="text-xs text-sidebar-foreground/50 uppercase tracking-wider">Sistema de Orçamentos</p>
+            </div>
             <nav className="px-3 py-4 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;

@@ -155,31 +155,42 @@ export default function OrcamentoDetalhePage({ params }: Props) {
 
       {/* Proposal document */}
       <div className="bg-card border border-card-border rounded-xl shadow-sm overflow-hidden print:shadow-none print:border-0 print:rounded-none">
-        {/* Header */}
-        <div className="bg-primary px-6 py-5 print:bg-white print:border-b-2 print:border-gray-900">
-          <div className="flex items-start justify-between">
-            <div>
-              <h2 className="text-xl font-bold text-primary-foreground print:text-gray-900">PROPOSTA DE ORÇAMENTO</h2>
-              <p className="text-primary-foreground/70 text-sm print:text-gray-600">{company?.razaoSocial}</p>
+        {/* Header with logo */}
+        <div className="bg-primary px-6 py-5 print:bg-white print:border-b-2 print:border-gray-800">
+          <div className="flex items-center justify-between gap-4">
+            {/* Logo + company name */}
+            <div className="flex items-center gap-4">
+              <img
+                src="/logo-loredo.png"
+                alt="Loredo Manutenções"
+                className="w-20 h-20 object-contain shrink-0 drop-shadow-sm print:w-16 print:h-16"
+              />
+              <div>
+                <h2 className="text-lg font-bold text-primary-foreground print:text-gray-900 leading-tight">LOREDO MANUTENÇÕES</h2>
+                <p className="text-primary-foreground/70 text-xs print:text-gray-500 mt-0.5">Atendimento de Qualidade</p>
+                <p className="text-primary-foreground/60 text-xs print:text-gray-500">Tel: +55 11 96902-9360</p>
+              </div>
             </div>
-            <div className="text-right">
-              <p className="text-primary-foreground/70 text-xs print:text-gray-600">Nº PROPOSTA</p>
-              <p className="text-primary-foreground font-bold text-lg print:text-gray-900">{proposal.numero}</p>
-              <p className="text-primary-foreground/70 text-xs print:text-gray-600">{proposal.dataPropostal || formatDate(proposal.createdAt)}</p>
+            {/* Proposal number */}
+            <div className="text-right shrink-0">
+              <p className="text-primary-foreground/60 text-xs print:text-gray-500 uppercase tracking-wide">Proposta de Orçamento</p>
+              <p className="text-primary-foreground font-bold text-2xl print:text-gray-900">Nº {proposal.numero}</p>
+              <p className="text-primary-foreground/70 text-xs print:text-gray-500 mt-1">{proposal.dataPropostal || formatDate(proposal.createdAt)}</p>
             </div>
           </div>
+
           {(proposal.lojaObra || proposal.chamado) && (
-            <div className="mt-3 flex gap-6">
+            <div className="mt-4 pt-3 border-t border-primary-foreground/20 print:border-gray-300 flex flex-wrap gap-6">
               {proposal.lojaObra && (
                 <div>
-                  <p className="text-xs text-primary-foreground/60 print:text-gray-500">LOJA/OBRA</p>
-                  <p className="text-sm text-primary-foreground print:text-gray-900">{proposal.lojaObra}</p>
+                  <p className="text-xs text-primary-foreground/50 print:text-gray-500 uppercase tracking-wide">Loja / Obra</p>
+                  <p className="text-sm font-medium text-primary-foreground print:text-gray-900">{proposal.lojaObra}</p>
                 </div>
               )}
               {proposal.chamado && (
                 <div>
-                  <p className="text-xs text-primary-foreground/60 print:text-gray-500">CHAMADO</p>
-                  <p className="text-sm text-primary-foreground print:text-gray-900">{proposal.chamado}</p>
+                  <p className="text-xs text-primary-foreground/50 print:text-gray-500 uppercase tracking-wide">Chamado</p>
+                  <p className="text-sm font-medium text-primary-foreground print:text-gray-900">{proposal.chamado}</p>
                 </div>
               )}
             </div>
@@ -226,7 +237,7 @@ export default function OrcamentoDetalhePage({ params }: Props) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
               <thead>
-                <tr className="bg-muted/60">
+                <tr className="bg-primary/10 print:bg-gray-100">
                   <th className="text-left px-3 py-2.5 text-xs font-semibold text-muted-foreground border-b border-border">Código</th>
                   <th className="text-left px-3 py-2.5 text-xs font-semibold text-muted-foreground border-b border-border">Descrição</th>
                   <th className="text-left px-3 py-2.5 text-xs font-semibold text-muted-foreground border-b border-border hidden sm:table-cell">NCM</th>
@@ -317,8 +328,16 @@ export default function OrcamentoDetalhePage({ params }: Props) {
           </div>
         )}
 
-        <div className="px-6 py-3 bg-muted/20 border-t border-border">
-          <p className="text-xs text-muted-foreground text-center">Este conteúdo é CONFIDENCIAL — Proposta gerada pelo Sistema de Orçamentos</p>
+        {/* Footer */}
+        <div className="px-6 py-4 bg-muted/30 border-t border-border flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src="/logo-loredo.png" alt="Loredo" className="w-8 h-8 object-contain opacity-60" />
+            <div>
+              <p className="text-xs font-medium text-muted-foreground">Loredo Manutenções</p>
+              <p className="text-xs text-muted-foreground/60">Tel: +55 11 96902-9360</p>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground/50 text-right">Este conteúdo é CONFIDENCIAL</p>
         </div>
       </div>
 
