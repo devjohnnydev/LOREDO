@@ -1,36 +1,54 @@
-# [Project name]
+# Sistema de Orçamentos
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Sistema completo para criação e gestão de orçamentos/propostas comerciais para empresas brasileiras, com download em PDF e envio por e-mail.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run dev` — rodar o servidor API (porta 5000)
+- `pnpm --filter @workspace/orcamentos run dev` — rodar o frontend (porta dinâmica)
+- `pnpm run typecheck` — typecheck completo em todos os pacotes
+- `pnpm run build` — typecheck + build de todos os pacotes
+- `pnpm --filter @workspace/api-spec run codegen` — regenerar hooks e schemas Zod a partir da spec OpenAPI
+- `pnpm --filter @workspace/db run push` — aplicar mudanças no schema do banco (dev only)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + shadcn/ui + wouter
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
+- Validação: Zod (zod/v4), drizzle-zod
+- Codegen de API: Orval (a partir da spec OpenAPI)
+- Email: nodemailer (SMTP)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — contrato OpenAPI (source of truth)
+- `lib/db/src/schema/` — schema do banco: `companies.ts`, `proposals.ts`
+- `artifacts/api-server/src/routes/` — rotas: `companies.ts`, `proposals.ts`
+- `artifacts/orcamentos/src/` — frontend React
+  - `pages/dashboard.tsx` — dashboard principal
+  - `pages/empresas/` — cadastro e listagem de empresas
+  - `pages/orcamentos/` — criação, listagem, detalhe e edição de orçamentos
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- OpenAPI-first: spec em `openapi.yaml` gera hooks React Query e schemas Zod automaticamente via Orval
+- PDF via `window.print()` — o componente de detalhe do orçamento tem estilos `@media print` para gerar PDF diretamente do browser
+- Email via nodemailer com SMTP configurável por variáveis de ambiente
+- Cálculo de totais feito no frontend (em tempo real) e recalculado no backend ao salvar
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Cadastro de empresas fornecedoras (CNPJ, IE, Simples Nacional, endereço completo, contato)
+- Criação de orçamentos com múltiplos itens (código, descrição, NCM, unidade, qty, valor)
+- Campos fiscais: alíquotas INSS, ISS, PCC, desconto
+- Condições: prazo de pagamento, prazo de entrega, garantias
+- Download em PDF via impressão do browser
+- Envio direto por e-mail (modal com destinatário, nome e mensagem)
+- Gestão de status: Rascunho → Enviado → Aprovado / Rejeitado
+- Dashboard com estatísticas (total, por status, valores)
 
 ## User preferences
 
@@ -38,7 +56,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Após mudanças na `openapi.yaml`, sempre rodar `pnpm --filter @workspace/api-spec run codegen` antes de usar os tipos gerados
+- Para envio de email, configurar: `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_USER`, `SMTP_PASS`
+- A função de PDF usa `window.print()` — a página de detalhe do orçamento tem estilos de impressão prontos
 
 ## Pointers
 

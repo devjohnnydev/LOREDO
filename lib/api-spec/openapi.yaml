@@ -3,20 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Sistema de Orçamentos API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: companies
+    description: Company management
+  - name: proposals
+    description: Proposal management
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +27,223 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /companies:
+    get:
+      operationId: listCompanies
+      tags: [companies]
+      summary: List all companies
+      responses:
+        "200":
+          description: List of companies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Company"
+    post:
+      operationId: createCompany
+      tags: [companies]
+      summary: Create a company
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCompanyBody"
+      responses:
+        "201":
+          description: Created company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+
+  /companies/{id}:
+    get:
+      operationId: getCompany
+      tags: [companies]
+      summary: Get a company by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+        "404":
+          description: Not found
+    put:
+      operationId: updateCompany
+      tags: [companies]
+      summary: Update a company
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCompanyBody"
+      responses:
+        "200":
+          description: Updated company
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+    delete:
+      operationId: deleteCompany
+      tags: [companies]
+      summary: Delete a company
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /proposals:
+    get:
+      operationId: listProposals
+      tags: [proposals]
+      summary: List all proposals
+      responses:
+        "200":
+          description: List of proposals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProposalWithCompany"
+    post:
+      operationId: createProposal
+      tags: [proposals]
+      summary: Create a proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProposalBody"
+      responses:
+        "201":
+          description: Created proposal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProposalDetail"
+
+  /proposals/{id}:
+    get:
+      operationId: getProposal
+      tags: [proposals]
+      summary: Get proposal with items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Proposal detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProposalDetail"
+        "404":
+          description: Not found
+    put:
+      operationId: updateProposal
+      tags: [proposals]
+      summary: Update a proposal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProposalBody"
+      responses:
+        "200":
+          description: Updated proposal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProposalDetail"
+    delete:
+      operationId: deleteProposal
+      tags: [proposals]
+      summary: Delete a proposal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /proposals/{id}/send-email:
+    post:
+      operationId: sendProposalEmail
+      tags: [proposals]
+      summary: Send proposal by email
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendEmailBody"
+      responses:
+        "200":
+          description: Email sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendEmailResponse"
+
+  /proposals/stats:
+    get:
+      operationId: getProposalStats
+      tags: [proposals]
+      summary: Get proposal statistics
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProposalStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +254,285 @@ components:
       required:
         - status
 
+    Company:
+      type: object
+      properties:
+        id:
+          type: integer
+        razaoSocial:
+          type: string
+        nomeFantasia:
+          type: string
+        cnpj:
+          type: string
+        ie:
+          type: string
+        optanteSimples:
+          type: boolean
+        contato:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: string
+        endereco:
+          type: string
+        bairro:
+          type: string
+        cep:
+          type: string
+        municipio:
+          type: string
+        uf:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - razaoSocial
+        - cnpj
+        - optanteSimples
+        - createdAt
+
+    CreateCompanyBody:
+      type: object
+      properties:
+        razaoSocial:
+          type: string
+        nomeFantasia:
+          type: string
+        cnpj:
+          type: string
+        ie:
+          type: string
+        optanteSimples:
+          type: boolean
+        contato:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: string
+        endereco:
+          type: string
+        bairro:
+          type: string
+        cep:
+          type: string
+        municipio:
+          type: string
+        uf:
+          type: string
+      required:
+        - razaoSocial
+        - cnpj
+        - optanteSimples
+
+    ProposalItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        proposalId:
+          type: integer
+        codigoServico:
+          type: string
+        descricao:
+          type: string
+        ncm:
+          type: string
+        unidade:
+          type: string
+        quantidade:
+          type: number
+        valorUnitario:
+          type: number
+        valorTotal:
+          type: number
+      required:
+        - id
+        - proposalId
+        - descricao
+        - quantidade
+        - valorUnitario
+        - valorTotal
+
+    CreateProposalItemBody:
+      type: object
+      properties:
+        codigoServico:
+          type: string
+        descricao:
+          type: string
+        ncm:
+          type: string
+        unidade:
+          type: string
+        quantidade:
+          type: number
+        valorUnitario:
+          type: number
+      required:
+        - descricao
+        - quantidade
+        - valorUnitario
+
+    Proposal:
+      type: object
+      properties:
+        id:
+          type: integer
+        numero:
+          type: string
+        companyId:
+          type: integer
+        lojaObra:
+          type: string
+        chamado:
+          type: string
+        dataPropostal:
+          type: string
+        prazoPagamento:
+          type: string
+        prazoEntrega:
+          type: string
+        garantiaEquipamentos:
+          type: string
+        garantiaServicos:
+          type: string
+        aliquotaInss:
+          type: number
+        aliquotaIss:
+          type: number
+        aliquotaPcc:
+          type: number
+        desconto:
+          type: number
+        observacoes:
+          type: string
+        descricaoServico:
+          type: string
+        status:
+          type: string
+          enum: [draft, sent, approved, rejected]
+        totalValue:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - numero
+        - companyId
+        - status
+        - totalValue
+        - createdAt
+
+    ProposalWithCompany:
+      allOf:
+        - $ref: "#/components/schemas/Proposal"
+        - type: object
+          properties:
+            company:
+              $ref: "#/components/schemas/Company"
+
+    ProposalDetail:
+      allOf:
+        - $ref: "#/components/schemas/ProposalWithCompany"
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProposalItem"
+          required:
+            - items
+
+    CreateProposalBody:
+      type: object
+      properties:
+        companyId:
+          type: integer
+        lojaObra:
+          type: string
+        chamado:
+          type: string
+        dataPropostal:
+          type: string
+        prazoPagamento:
+          type: string
+        prazoEntrega:
+          type: string
+        garantiaEquipamentos:
+          type: string
+        garantiaServicos:
+          type: string
+        aliquotaInss:
+          type: number
+        aliquotaIss:
+          type: number
+        aliquotaPcc:
+          type: number
+        desconto:
+          type: number
+        observacoes:
+          type: string
+        descricaoServico:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreateProposalItemBody"
+      required:
+        - companyId
+        - items
+
+    SendEmailBody:
+      type: object
+      properties:
+        toEmail:
+          type: string
+        toName:
+          type: string
+        message:
+          type: string
+      required:
+        - toEmail
+
+    SendEmailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    ProposalStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        draft:
+          type: integer
+        sent:
+          type: integer
+        approved:
+          type: integer
+        rejected:
+          type: integer
+        totalValue:
+          type: number
+        approvedValue:
+          type: number
+      required:
+        - total
+        - draft
+        - sent
+        - approved
+        - rejected
+        - totalValue
+        - approvedValue
